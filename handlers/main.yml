@@ -1,0 +1,6 @@
+---
+- name: Restart vector service
+  ansible.builtin.shell: "pkill -f vector || true; /usr/local/bin/vector --config /etc/vector.toml &"
+  tags:
+    - vector
+    - restart

@@ -1,0 +1,35 @@
+---
+- name: Download Vector
+  ansible.builtin.get_url:
+    url: "https://packages.timber.io/vector/{{ vector_version }}/vector-{{ vector_version }}-x86_64-unknown-linux-gnu.tar.gz"
+    dest: "/tmp/vector-{{ vector_version }}.tar.gz"
+  tags:
+    - vector
+    - distr
+- name: Extract Vector
+  ansible.builtin.unarchive:
+    src: "/tmp/vector-{{ vector_version }}.tar.gz"
+    dest: "/opt/"
+    remote_src: true
+  when: not ansible_check_mode
+  tags:
+    - vector
+    - distr
+- name: Create vector binary symlink
+  ansible.builtin.file:
+    src: "/opt/vector-x86_64-unknown-linux-gnu/bin/vector"
+    dest: /usr/local/bin/vector
+    state: link
+  when: not ansible_check_mode
+  tags:
+    - vector
+    - distr
+- name: Deploy vector config
+  ansible.builtin.template:
+    src: vector.toml.j2
+    dest: "/etc/vector.toml"
+    mode: '0644'
+  notify: Restart vector service
+  tags:
+    - vector
+    - config
