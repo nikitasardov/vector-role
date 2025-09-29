@@ -5,10 +5,8 @@ type = "demo_logs"
 format = "apache_common"
 interval = 1.0
 
-[sinks.clickhouse]
-type = "clickhouse"
+[sinks.local_file]
+type = "file"
 inputs = ["demo_logs"]
-endpoint = "http://clickhouse-01:8123"
-database = "logs"
-table = "logs"
-auth.strategy = "none"
+path = "/var/log/vector.log"
+encoding.codec = "text"

@@ -1,0 +1,20 @@
+---
+# Minimal Molecule verify checks for vector-role
+
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+  - name: Validate vector config
+    ansible.builtin.command: /usr/local/bin/vector validate /etc/vector.toml
+    register: vector_validate
+    changed_when: false
+    failed_when: vector_validate.rc != 0
+
+  - name: Check vector process is running
+    ansible.builtin.shell: pgrep -f "vector --config /etc/vector.toml" | wc -l
+    register: vector_pcount
+    changed_when: false
+  - ansible.builtin.assert:
+      that:
+        - vector_pcount.stdout | int >= 1

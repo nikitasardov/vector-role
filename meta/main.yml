@@ -1,4 +1,6 @@
 galaxy_info:
+  role_name: vector
+  namespace: ns
   author: Nikita Sardov
   description: This role installs vector
   company: MyCompany
